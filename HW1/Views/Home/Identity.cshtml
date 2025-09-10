@@ -1,0 +1,37 @@
+﻿@model IEnumerable<long>
+@{
+    ViewData["Title"] = "Identity — Перевернутий час";
+}
+
+<h1 class="mb-3">Згенеровані ідентифікатори</h1>
+
+<form asp-action="GenerateNew" asp-controller="Home" method="post" class="mb-3">
+    <button type="submit" class="btn btn-primary">Згенерувати нові</button>
+    <a href="/demo" class="btn btn-outline-secondary">До Demo</a>
+</form>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th class="text-center">#</th>
+            <th>Ідентифікатор (long)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int i = 1;
+            foreach (var id in Model)
+            {
+                <tr>
+                    <td class="text-center">@i</td>
+                    <td>@id</td>
+                </tr>
+                i++;
+            }
+        }
+    </tbody>
+</table>
+
+<p class="text-muted">
+    Алгоритм: <em>перевернутий timestamp</em> (Unix time, мс) + лічильник у межах 1&nbsp;мс (0–999).
+</p>
